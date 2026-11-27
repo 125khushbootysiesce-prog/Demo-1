@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta Recipient="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recipient OS v2026.0 — Critical Update</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,7 +41,7 @@
       --shadow-glow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), 0 0 36px -12px rgba(245, 158, 11, 0.16);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -590,21 +590,28 @@
       }
     }
 
+    .letter-section-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin: 22px 0 10px;
+    }
+
+    .letter-highlight {
+      padding: 12px 16px;
+      border-left: 3px solid var(--gold-primary);
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
     .letter-container p {
       margin: 0 0 16px;
     }
 
     .letter-container p:last-child {
       margin-bottom: 0;
-    }
-
-    .letter-container ul {
-      margin: 0 0 16px;
-      padding-left: 22px;
-    }
-
-    .letter-container li {
-      margin-bottom: 8px;
     }
 
     .letter-container strong {
@@ -738,7 +745,7 @@
           Note: You cannot decline. You can certainly try clicking 'Decline'—we both know how well that's going to go for you.
         </p>
 
-        <div class="btn-row">
+        <div class="btn-row" id="terms-btn-row">
           <button type="button" class="btn btn-gold" id="accept-terms-btn" disabled>Accept &amp; Continue</button>
           <button type="button" class="btn btn-decline" id="decline-btn">Decline</button>
         </div>
@@ -854,7 +861,7 @@
             <button type="button" class="btn btn-hint" id="hint-btn-4">Need a hint?</button>
           </div>
           <div class="hint-box" id="hint-4">
-            If you need a hint for this one, I am personally revoking your birthday privileges right now. Type the Recipient. Spell it right.
+            If you need a hint for this one, I am personally revoking your birthday privileges right now. Type the sender's name. Spell it right.
           </div>
           <div class="roast-alert" id="roast-4"></div>
         </div>
@@ -873,7 +880,7 @@
         </div>
 
         <article class="letter-container" id="birthday-letter">
-          <p><strong>HAPPYYYY BIRTHDAYYYYY, RecipientΗΗΗ!</strong></p>
+          <p><strong>HAPPYYYY BIRTHDAYYYYY!</strong></p>
 
           <p>
             Congratulations on surviving another full trip around the sun while still maintaining the exact same level of unbothered confidence, questionable decision-making, and world-class dramatic storytelling. Honestly, at this point, it's a lifestyle—and somehow, I still voluntarily sign up for a front-row seat every year.
@@ -924,7 +931,6 @@
       resizeAmbient();
 
       function drawLollipop(ctx, size) {
-        // Drumstick / chicken lollipop silhouette
         ctx.beginPath();
         ctx.arc(0, -size * 0.25, size * 0.34, 0, Math.PI * 2);
         ctx.fill();
@@ -936,353 +942,87 @@
       }
 
       function drawShawarma(ctx, size) {
-        // Rolled shawarma wrap silhouette
         ctx.beginPath();
-        ctx.roundRect(-size * 0.22, -size * 0.48, size * 0.44, size * 0.96, size * 0.18);
+        if (ctx.roundRect) {
+          ctx.roundRect(-size * 0.22, -size * 0.48, size * 0.44, size * 0.96, size * 0.18);
+        } else {
+          ctx.rect(-size * 0.22, -size * 0.48, size * 0.44, size * 0.96);
+        }
         ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(-size * 0.22, -size * 0.15);
         ctx.lineTo(size * 0.22, 0.05 * size);
-        ctx.moveTo(-size * 0.22, size * 0.18);
-        ctx.lineTo(size * 0.22, size * 0.35);
+        ctx.moveTo(-size * 0.22, 0.18);
+        ctx.lineTo(size * 0.22, 0.35 * size);
         ctx.stroke();
       }
 
       function drawDumbbell(ctx, size) {
-        // Gym dumbbell silhouette
         ctx.fillRect(-size * 0.45, -size * 0.07, size * 0.9, size * 0.14);
         ctx.fillRect(-size * 0.52, -size * 0.28, size * 0.14, size * 0.56);
-        ctx.fillRect(-size * 0.34, -size * 0.22, size * 0.1, size * 0.44);
         ctx.fillRect(size * 0.38, -size * 0.28, size * 0.14, size * 0.56);
-        ctx.fillRect(size * 0.24, -size * 0.22, size * 0.1, size * 0.44);
       }
 
       function drawSparkle(ctx, size) {
-        // 4-point birthday sparkle
+        const s = size * 0.45;
         ctx.beginPath();
-        ctx.moveTo(0, -size * 0.5);
-        ctx.quadraticCurveTo(0, 0, size * 0.5, 0);
-        ctx.quadraticCurveTo(0, 0, 0, size * 0.5);
-        ctx.quadraticCurveTo(0, 0, -size * 0.5, 0);
-        ctx.quadraticCurveTo(0, 0, 0, -size * 0.5);
+        ctx.moveTo(0, -s);
+        ctx.quadraticCurveTo(0, 0, s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s);
+        ctx.quadraticCurveTo(0, 0, -s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s);
         ctx.fill();
       }
 
-      function initAmbientItems() {
-        const types = ["lollipop", "shawarma", "dumbbell", "sparkle", "dot"];
-        const count = Math.min(26, Math.max(16, Math.floor(window.innerWidth / 55)));
-        ambientItems = [];
-        for (let i = 0; i < count; i++) {
-          ambientItems.push({
-            x: Math.random() * ambientCanvas.width,
-            y: Math.random() * ambientCanvas.height,
-            size: 14 + Math.random() * 12,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: -0.12 - Math.random() * 0.22,
-            rot: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.004,
-            alpha: 0.06 + Math.random() * 0.08,
-            type: types[i % types.length],
-          });
-        }
-      }
+      const shapes = [drawLollipop, drawShawarma, drawDumbbell, drawSparkle];
 
-      function renderAmbientLoop() {
+      function initAmbient() {
+        const count = Math.min(18, Math.max(8, Math.floor(window.innerWidth / 90)));
+        ambientItems = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          size: 18 + Math.random() * 18,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -0.15 - Math.random() * 0.25,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.004,
+          alpha: 0.05 + Math.random() * 0.06,
+          drawFn: shapes[i % shapes.length]
+        }));
+      }
+      initAmbient();
+
+      function animateAmbient() {
         aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-        ambientItems.forEach((item) => {
+        for (const item of ambientItems) {
           item.x += item.vx;
           item.y += item.vy;
           item.rot += item.vRot;
 
-          if (item.y < -30) {
-            item.y = ambientCanvas.height + 30;
-            item.x = Math.random() * ambientCanvas.width;
-          }
-          if (item.x < -30) item.x = ambientCanvas.width + 30;
-          if (item.x > ambientCanvas.width + 30) item.x = -30;
+          if (item.y < -40) item.y = ambientCanvas.height + 40;
+          if (item.x < -40) item.x = ambientCanvas.width + 40;
+          if (item.x > ambientCanvas.width + 40) item.x = -40;
 
           aCtx.save();
           aCtx.translate(item.x, item.y);
           aCtx.rotate(item.rot);
           aCtx.fillStyle = `rgba(251, 191, 36, ${item.alpha})`;
-          aCtx.strokeStyle = `rgba(251, 191, 36, ${item.alpha * 1.25})`;
-          aCtx.lineWidth = 1.4;
-
-          if (item.type === "lollipop") {
-            drawLollipop(aCtx, item.size);
-          } else if (item.type === "shawarma") {
-            drawShawarma(aCtx, item.size);
-          } else if (item.type === "dumbbell") {
-            drawDumbbell(aCtx, item.size);
-          } else if (item.type === "sparkle") {
-            drawSparkle(aCtx, item.size * 0.85);
-          } else {
-            aCtx.beginPath();
-            aCtx.arc(0, 0, 2.2, 0, Math.PI * 2);
-            aCtx.fill();
-          }
-
+          aCtx.strokeStyle = `rgba(251, 191, 36, ${item.alpha * 1.4})`;
+          aCtx.lineWidth = 1.6;
+          item.drawFn(aCtx, item.size);
           aCtx.restore();
-        });
-        requestAnimationFrame(renderAmbientLoop);
-      }
-
-      initAmbientItems();
-      renderAmbientLoop();
-
-      /* ========================================================================
-         2. STEP NAVIGATION CONTROLLER
-         ======================================================================== */
-      const stepIds = ["step-0", "step-1", "step-2", "step-3", "step-4", "step-5", "step-6", "step-7"];
-      const pipIds = ["pip-0", "pip-1", "pip-2", "pip-3", "pip-4", "pip-5", "pip-6", "pip-7"];
-
-      function showStep(index) {
-        stepIds.forEach((id, i) => {
-          const el = document.getElementById(id);
-          if (i === index) {
-            el.classList.remove("hidden");
-          } else {
-            el.classList.add("hidden");
-          }
-        });
-
-        pipIds.forEach((id, i) => {
-          const pip = document.getElementById(id);
-          pip.classList.remove("active", "completed");
-          if (i < index) {
-            pip.classList.add("completed");
-          } else if (i === index) {
-            pip.classList.add("active");
-          }
-        });
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.getElementById("start-btn").addEventListener("click", () => {
-        showStep(1);
-        document.getElementById("pw-1").focus();
-      });
-
-      /* ========================================================================
-         3. PASSWORD GATE FACTORY (NO ANSWERS EXPOSED IN UI)
-         ======================================================================== */
-      function bindPasswordGate(opts) {
-        const inputEl = document.getElementById(opts.inputId);
-        const submitEl = document.getElementById(opts.submitId);
-        const hintBtnEl = document.getElementById(opts.hintBtnId);
-        const hintBoxEl = document.getElementById(opts.hintBoxId);
-        const roastEl = document.getElementById(opts.roastId);
-        const panelEl = document.getElementById(opts.panelId);
-        let wrongCount = 0;
-
-        hintBtnEl.addEventListener("click", () => {
-          hintBoxEl.style.display = hintBoxEl.style.display === "block" ? "none" : "block";
-        });
-
-        function checkPassword() {
-          const cleaned = inputEl.value.trim().toLowerCase();
-          if (cleaned === opts.expected) {
-            roastEl.style.display = "none";
-            opts.onUnlock();
-            return;
-          }
-
-          const message =
-            cleaned === ""
-              ? "You didn't even type anything. Bold strategy."
-              : opts.roasts[Math.min(wrongCount, opts.roasts.length - 1)];
-
-          if (cleaned !== "") {
-            wrongCount += 1;
-          }
-
-          roastEl.textContent = message;
-          roastEl.style.display = "block";
-          panelEl.classList.remove("shake-anim");
-          void panelEl.offsetWidth;
-          panelEl.classList.add("shake-anim");
-          inputEl.focus();
         }
-
-        submitEl.addEventListener("click", checkPassword);
-        inputEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            checkPassword();
-          }
-        });
+        requestAnimationFrame(animateAmbient);
       }
-
-      // Gate #1: bakchodi
-      bindPasswordGate({
-        inputId: "pw-1",
-        submitId: "submit-1",
-        hintBtnId: "hint-btn-1",
-        hintBoxId: "hint-1",
-        roastId: "roast-1",
-        panelId: "panel-1",
-        expected: "bakchodi",
-        roasts: [
-          "Wrong. Did your brain cells take an extended leave?",
-          "Nope. Try using the two neurons that aren't currently on vacation.",
-          "Still wrong. Honestly, I'm not even surprised anymore.",
-        ],
-        onUnlock() {
-          showStep(2);
-        },
-      });
+      animateAmbient();
 
       /* ========================================================================
-         4. MANDATORY TERMS & CONDITIONS (5 CHECKBOXES + DODGING DECLINE BUTTON)
-         ======================================================================== */
-      const checkboxes = Array.from(document.querySelectorAll(".tc-checkbox"));
-      const acceptBtn = document.getElementById("accept-terms-btn");
-      const declineBtn = document.getElementById("decline-btn");
-      const declineMsg = document.getElementById("decline-msg");
-
-      const declineMessages = [
-        "Nice try.",
-        "Did you really think that would work?",
-        "Button unavailable due to lack of valid arguments.",
-        "Stop chasing it, just check the boxes.",
-      ];
-      let declineAttempts = 0;
-
-      checkboxes.forEach((box) => {
-        box.addEventListener("change", () => {
-          box.closest(".term-row").classList.toggle("checked", box.checked);
-          acceptBtn.disabled = !checkboxes.every((c) => c.checked);
-        });
-      });
-
-      function dodgeDeclineButton(e) {
-        if (e) e.preventDefault();
-        const dirX = Math.random() > 0.5 ? 1 : -1;
-        const dirY = Math.random() > 0.5 ? 1 : -1;
-        const moveX = dirX * (60 + Math.floor(Math.random() * 65));
-        const moveY = dirY * (16 + Math.floor(Math.random() * 24));
-        declineBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-        declineMsg.textContent = declineMessages[declineAttempts % declineMessages.length];
-        declineMsg.style.display = "block";
-        declineAttempts += 1;
-      }
-
-      declineBtn.addEventListener("mouseenter", dodgeDeclineButton);
-      declineBtn.addEventListener("touchstart", dodgeDeclineButton, { passive: false });
-      declineBtn.addEventListener("click", dodgeDeclineButton);
-
-      acceptBtn.addEventListener("click", () => {
-        declineMsg.style.display = "none";
-        declineBtn.style.transform = "translate(0, 0)";
-        showStep(3);
-        document.getElementById("pw-2").focus();
-      });
-
-      // Gate #2: buffering
-      bindPasswordGate({
-        inputId: "pw-2",
-        submitId: "submit-2",
-        hintBtnId: "hint-btn-2",
-        hintBoxId: "hint-2",
-        roastId: "roast-2",
-        panelId: "panel-2",
-        expected: "buffering",
-        roasts: [
-          "Wrong. Did your brain cells take an extended leave?",
-          "Nope. Try using the two neurons that aren't currently on vacation.",
-          "Still wrong. Honestly, I'm not even surprised anymore.",
-        ],
-        onUnlock() {
-          showStep(4);
-          runDiagnosticScan();
-        },
-      });
-
-      /* ========================================================================
-         5. FAKE SYSTEM DIAGNOSTIC (STALLS AT 99% WITH ERROR 404)
-         ======================================================================== */
-      const diagText = document.getElementById("diag-text");
-      const diagPct = document.getElementById("diag-pct");
-      const diagBar = document.getElementById("diag-bar");
-      const error404Box = document.getElementById("error-404-box");
-      const overrideBtn = document.getElementById("override-btn");
-      let scanInterval = null;
-
-      function runDiagnosticScan() {
-        clearInterval(scanInterval);
-        let progress = 0;
-        diagPct.textContent = "0%";
-        diagBar.style.width = "0%";
-        diagText.textContent = "Scanning personality... Measuring maturity... Downloading Common Sense...";
-        error404Box.style.display = "none";
-
-        scanInterval = setInterval(() => {
-          if (progress < 99) {
-            progress += progress < 72 ? 8 : 3;
-            if (progress > 99) progress = 99;
-            diagPct.textContent = progress + "%";
-            diagBar.style.width = progress + "%";
-          } else {
-            clearInterval(scanInterval);
-            diagText.textContent = "Scan halted at 99% — Critical anomaly detected.";
-            error404Box.style.display = "block";
-          }
-        }, 160);
-      }
-
-      overrideBtn.addEventListener("click", () => {
-        showStep(5);
-        document.getElementById("pw-3").focus();
-      });
-
-      // Gate #3: questionable
-      bindPasswordGate({
-        inputId: "pw-3",
-        submitId: "submit-3",
-        hintBtnId: "hint-btn-3",
-        hintBoxId: "hint-3",
-        roastId: "roast-3",
-        panelId: "panel-3",
-        expected: "questionable",
-        roasts: [
-          "Wrong. Did your brain cells take an extended leave?",
-          "Nope. Try using the two neurons that aren't currently on vacation.",
-          "Still wrong. Honestly, I'm not even surprised anymore.",
-        ],
-        onUnlock() {
-          showStep(6);
-          document.getElementById("pw-4").focus();
-        },
-      });
-
-      // Gate #4: sender
-      bindPasswordGate({
-        inputId: "pw-4",
-        submitId: "submit-4",
-        hintBtnId: "hint-btn-4",
-        hintBoxId: "hint-4",
-        roastId: "roast-4",
-        panelId: "panel-4",
-        expected: "khushboo",
-        roasts: [
-          "Wrong. Did your brain cells take an extended leave?",
-          "Nope. Try using the two neurons that aren't currently on vacation.",
-          "Still wrong. Honestly, I'm not even surprised anymore.",
-        ],
-        onUnlock() {
-          showStep(7);
-          triggerConfetti();
-        },
-      });
-
-      /* ========================================================================
-         6. CELEBRATORY CONFETTI ANIMATION
+         2. CONFETTI ENGINE
          ======================================================================== */
       const confettiCanvas = document.getElementById("confetti-canvas");
       const cCtx = confettiCanvas.getContext("2d");
-      let particles = [];
-      let confettiAnimId = null;
+      let confettiPieces = [];
+      let confettiFrame = null;
 
       function resizeConfetti() {
         confettiCanvas.width = window.innerWidth;
@@ -1291,117 +1031,338 @@
       window.addEventListener("resize", resizeConfetti);
       resizeConfetti();
 
-      function triggerConfetti() {
-        const palette = ["#f59e0b", "#fbbf24", "#ffffff", "#f43f5e", "#10b981", "#a855f7"];
-        particles = [];
-        for (let i = 0; i < 160; i++) {
-          particles.push({
-            x: Math.random() * confettiCanvas.width,
-            y: Math.random() * confettiCanvas.height - confettiCanvas.height,
-            w: 7 + Math.random() * 7,
-            h: 4 + Math.random() * 5,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            vy: 2.6 + Math.random() * 4.4,
-            vx: -2 + Math.random() * 4,
-            rot: Math.random() * Math.PI * 2,
-            vRot: -0.1 + Math.random() * 0.2,
-          });
-        }
+      function launchConfetti() {
+        const colors = ["#f59e0b", "#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#fafafa"];
+        confettiPieces = Array.from({ length: 130 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 180,
+          w: 7 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.2 + Math.random() * 4.2,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
 
-        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        if (confettiFrame) cancelAnimationFrame(confettiFrame);
 
-        function animateConfetti() {
+        function tick() {
           cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-          let remaining = 0;
-          particles.forEach((p) => {
+          let active = 0;
+          for (const p of confettiPieces) {
             p.x += p.vx;
             p.y += p.vy;
-            p.rot += p.vRot;
-            if (p.y < confettiCanvas.height + 24) {
-              remaining += 1;
+            p.angle += p.vAngle;
+            if (p.y < confettiCanvas.height + 30) {
+              active++;
               cCtx.save();
               cCtx.translate(p.x, p.y);
-              cCtx.rotate(p.rot);
+              cCtx.rotate(p.angle);
               cCtx.fillStyle = p.color;
               cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
               cCtx.restore();
             }
-          });
-
-          if (remaining > 0) {
-            confettiAnimId = requestAnimationFrame(animateConfetti);
+          }
+          if (active > 0) {
+            confettiFrame = requestAnimationFrame(tick);
           } else {
             cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
           }
         }
-
-        animateConfetti();
+        tick();
       }
 
-      document.getElementById("replay-confetti-btn").addEventListener("click", triggerConfetti);
+      /* ========================================================================
+         3. STEP NAVIGATION & PROGRESS PIPS
+         ======================================================================== */
+      const totalSteps = 8;
+      let currentStep = 0;
+
+      function goToStep(stepIndex) {
+        currentStep = stepIndex;
+        for (let i = 0; i < totalSteps; i++) {
+          const el = document.getElementById(`step-${i}`);
+          const pip = document.getElementById(`pip-${i}`);
+          if (el) el.classList.toggle("hidden", i !== stepIndex);
+          if (pip) {
+            pip.classList.remove("active", "completed");
+            if (i < stepIndex) pip.classList.add("completed");
+            else if (i === stepIndex) pip.classList.add("active");
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("start-btn").addEventListener("click", () => goToStep(1));
 
       /* ========================================================================
-         7. DIRECT MULTI-PAGE PDF DOWNLOAD (Happy_Birthday_Recipient.pdf)
+         4. PASSWORD GATE HELPER
          ======================================================================== */
-      document.getElementById("download-pdf-btn").addEventListener("click", () => {
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          window.print();
-          return;
+      function setupGate({
+        inputId,
+        submitId,
+        hintBtnId,
+        hintId,
+        roastId,
+        panelId,
+        validators,
+        roasts,
+        onSuccess
+      }) {
+        const input = document.getElementById(inputId);
+        const submit = document.getElementById(submitId);
+        const hintBtn = document.getElementById(hintBtnId);
+        const hintBox = document.getElementById(hintId);
+        const roastBox = document.getElementById(roastId);
+        const panel = document.getElementById(panelId);
+        let attempts = 0;
+
+        hintBtn.addEventListener("click", () => {
+          hintBox.style.display = hintBox.style.display === "block" ? "none" : "block";
+        });
+
+        function check() {
+          const raw = input.value.trim().toLowerCase();
+          if (!raw) {
+            showRoast("Type something first, genius.");
+            return;
+          }
+          const passed = validators.some((fn) => fn(raw));
+          if (passed) {
+            roastBox.style.display = "none";
+            onSuccess();
+          } else {
+            attempts++;
+            const msg = roasts[(attempts - 1) % roasts.length];
+            showRoast(msg);
+          }
         }
 
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({
-          orientation: "portrait",
-          unit: "mm",
-          format: "a4",
+        function showRoast(message) {
+          roastBox.textContent = message;
+          roastBox.style.display = "block";
+          panel.classList.remove("shake-anim");
+          void panel.offsetWidth;
+          panel.classList.add("shake-anim");
+        }
+
+        submit.addEventListener("click", check);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") check();
         });
+      }
 
-        const pageWidth = doc.internal.pageSize.getWidth();
-        const pageHeight = doc.internal.pageSize.getHeight();
-        const marginX = 20;
-        const marginTop = 22;
-        const marginBottom = 20;
-        const maxLineWidth = pageWidth - marginX * 2;
-        let cursorY = marginTop;
+      // Gate 1: Banter
+      setupGate({
+        inputId: "pw-1",
+        submitId: "submit-1",
+        hintBtnId: "hint-btn-1",
+        hintId: "hint-1",
+        roastId: "roast-1",
+        panelId: "panel-1",
+        validators: [(v) => v.includes("banter")],
+        roasts: [
+          "Access denied. Clearly your memory buffer was wiped overnight.",
+          "Nope. Try again—and this time engage the two brain cells still on shift.",
+          "Wrong answer. Even your past self is shaking their head right now."
+        ],
+        onSuccess: () => goToStep(2)
+      });
 
-        // Exact verbatim blocks matching Recipient is annoying.pdf
-        const pdfBlocks = [
-          { text: "HAPPYYYY BIRTHDAYYYYY, RecipientΗΗΗ!", bold: true },
-          { text: "Congratulations on surviving another full trip around the sun while still maintaining the exact same level of unbothered confidence, questionable decision-making, and world-class dramatic storytelling. Honestly, at this point, it's a lifestyle—and somehow, I still voluntarily sign up for a front-row seat every year.", bold: false },
-          { text: "Let's be honest: half of our favorite memories exist only because one of us said "trust me, it'll take ten minutes" and it turned into a three-hour side quest. Between the last-minute plan changes, the overly detailed debates about where to eat, and your unmatched talent for acting completely innocent when things go sideways, life around you is never boring", bold: false },
-          { text: "Now, Putting the Jokes Aside for a Second", bold: true },
-          { text: "You deserve a year that actually feels good—not just on the loud, celebratory days when everything goes right, but on the quiet, ordinary Tuesdays too. I hope you give yourself proper credit for all the things you've quietly pushed through, the growth nobody else saw happening behind the scenes, and the way you show up for the people who matter to you.", bold: false },
-          { text: "Having someone in your corner who brings real laughter, honest perspective, and effortless comfort is rare. I hope this next chapter brings you calmer mornings, bold wins you're genuinely proud of, people who match your energy, and plenty of reasons to look around and think, "Yeah, I'm glad I kept going."", bold: false },
-          { text: "Emotional Damage Control Starts Now", bold: true },
-          { text: "Okay, that's enough sincerity for one day—I have a reputation to protect, and you're making it dangerously difficult.", bold: false },
-          { text: "Go eat too much cake, enjoy being the main character for the next twenty-four hours, and celebrate properly. Just remember that tomorrow morning, all birthday privileges expire and we go right back to regularly scheduled teasing. Happy Birthday once again!", bold: false },
+      /* ========================================================================
+         5. TERMS & CONDITIONS + DODGING DECLINE BUTTON
+         ======================================================================== */
+      const checkboxes = Array.from(document.querySelectorAll(".tc-checkbox"));
+      const acceptTermsBtn = document.getElementById("accept-terms-btn");
+      const declineBtn = document.getElementById("decline-btn");
+      const declineMsg = document.getElementById("decline-msg");
+      let dodges = 0;
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          cb.closest(".term-row").classList.toggle("checked", cb.checked);
+          acceptTermsBtn.disabled = !checkboxes.every((box) => box.checked);
+        });
+      });
+
+      const declineLines = [
+        "Nice try. 'Decline' has been disabled for your own good.",
+        "Stop chasing it—that button has better cardio than you do.",
+        "403 Forbidden: Refusing birthday appreciation is illegal in this jurisdiction.",
+        "Still trying? Just tick all 5 boxes and accept your fate."
+      ];
+
+      function dodgeDecline() {
+        dodges++;
+        const dx = (Math.random() > 0.5 ? 1 : -1) * (65 + Math.random() * 95);
+        const dy = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
+        declineBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+        declineMsg.textContent = declineLines[(dodges - 1) % declineLines.length];
+        declineMsg.style.display = "block";
+      }
+
+      declineBtn.addEventListener("mouseenter", dodgeDecline);
+      declineBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        dodgeDecline();
+      });
+
+      acceptTermsBtn.addEventListener("click", () => {
+        declineBtn.style.transform = "translate(0, 0)";
+        goToStep(3);
+      });
+
+      // Gate 2: Buffering
+      setupGate({
+        inputId: "pw-2",
+        submitId: "submit-2",
+        hintBtnId: "hint-btn-2",
+        hintId: "hint-2",
+        roastId: "roast-2",
+        panelId: "panel-2",
+        validators: [(v) => v === "buffering" || v.includes("buffer")],
+        roasts: [
+          "System message: Still loading... try 'buffering'.",
+          "Nope. Your connection to common sense seems to be dropping packets.",
+          "Incorrect. Click 'Need a hint?' if the spinning wheel is stuck."
+        ],
+        onSuccess: () => {
+          goToStep(4);
+          runDiagnosticScan();
+        }
+      });
+
+      /* ========================================================================
+         6. FAKE SYSTEM DIAGNOSTIC SCAN & ERROR 404
+         ======================================================================== */
+      let diagnosticStarted = false;
+
+      function runDiagnosticScan() {
+        if (diagnosticStarted) return;
+        diagnosticStarted = true;
+
+        const bar = document.getElementById("diag-bar");
+        const pct = document.getElementById("diag-pct");
+        const text = document.getElementById("diag-text");
+        const errBox = document.getElementById("error-404-box");
+
+        const stages = [
+          { p: 18, t: "Scanning personality... 98% drama detected..." },
+          { p: 44, t: "Measuring maturity... needle stuck at 0.00..." },
+          { p: 73, t: "Downloading Common Sense... packet loss at 100%..." },
+          { p: 99, t: "Finalizing integrity check... fatal exception..." }
         ];
 
-        doc.setTextColor(20, 20, 24);
+        let idx = 0;
+        const timer = setInterval(() => {
+          if (idx < stages.length) {
+            bar.style.width = `${stages[idx].p}%`;
+            pct.textContent = `${stages[idx].p}%`;
+            text.textContent = stages[idx].t;
+            idx++;
+          } else {
+            clearInterval(timer);
+            bar.style.width = "100%";
+            pct.textContent = "ERR";
+            text.textContent = "Diagnostic aborted.";
+            errBox.style.display = "block";
+          }
+        }, 700);
+      }
 
-        pdfBlocks.forEach((block) => {
-          doc.setFont("helvetica", block.bold ? "bold" : "normal");
-          doc.setFontSize(block.bold ? 12 : 11);
+      document.getElementById("override-btn").addEventListener("click", () => goToStep(5));
 
-          // Normalize Greek Eta characters in the title if standard Helvetica lacks glyph support
-          const cleanText = block.text.replace(/Η/g, "H");
-          const indent = block.indent || 0;
-          const lines = doc.splitTextToSize(cleanText, maxLineWidth - indent);
-          const lineHeight = 5.6;
+      // Gate 3: Questionable
+      setupGate({
+        inputId: "pw-3",
+        submitId: "submit-3",
+        hintBtnId: "hint-btn-3",
+        hintId: "hint-3",
+        roastId: "roast-3",
+        panelId: "panel-3",
+        validators: [(v) => v.includes("questionable")],
+        roasts: [
+          "Denial is not a valid clearance code. Try again.",
+          "Nope—we both know what word belongs in that blank.",
+          "You signed off on this! Type the Q-word and move on."
+        ],
+        onSuccess: () => goToStep(6)
+      });
 
-          lines.forEach((line) => {
-            if (cursorY + lineHeight > pageHeight - marginBottom) {
+      // Gate 4: Final Boss (flexible sender name check)
+      setupGate({
+        inputId: "pw-4",
+        submitId: "submit-4",
+        hintBtnId: "hint-btn-4",
+        hintId: "hint-4",
+        roastId: "roast-4",
+        panelId: "panel-4",
+        validators: [(v) => v.length >= 2 && !["no one", "nobody", "me", "idk", "i dont know", "i don't know"].includes(v)],
+        roasts: [
+          "Wrong. Check your spelling and try again.",
+          "Access denied. Don't pretend you don't know who made this.",
+          "Almost there—type the name properly to unlock the letter."
+        ],
+        onSuccess: () => {
+          goToStep(7);
+          launchConfetti();
+        }
+      });
+
+      /* ========================================================================
+         7. REPLAY CONFETTI & PDF EXPORT (jsPDF)
+         ======================================================================== */
+      document.getElementById("replay-confetti-btn").addEventListener("click", launchConfetti);
+
+      document.getElementById("download-pdf-btn").addEventListener("click", () => {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "pt", format: "a4" });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const margin = 54;
+        const maxWidth = pageWidth - margin * 2;
+        let y = 64;
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.setTextColor(24, 24, 27);
+        doc.text("HAPPYYYY BIRTHDAYYYYY!", margin, y);
+        y += 28;
+
+        const paragraphs = [
+          "Congratulations on surviving another full trip around the sun while still maintaining the exact same level of unbothered confidence, questionable decision-making, and world-class dramatic storytelling. Honestly, at this point, it's a lifestyle—and somehow, I still voluntarily sign up for a front-row seat every year.",
+          "Let's be honest: half of our favorite memories exist only because one of us said \"trust me, it'll take ten minutes\" and it turned into a three-hour side quest. Between the last-minute plan changes, the overly detailed debates about where to eat, and your unmatched talent for acting completely innocent when things go sideways, life around you is never boring.",
+          "NOW, PUTTING THE JOKES ASIDE FOR A SECOND",
+          "You deserve a year that actually feels good—not just on the loud, celebratory days when everything goes right, but on the quiet, ordinary Tuesdays too. I hope you give yourself proper credit for all the things you've quietly pushed through, the growth nobody else saw happening behind the scenes, and the way you show up for the people who matter to you.",
+          "Having someone in your corner who brings real laughter, honest perspective, and effortless comfort is rare. I hope this next chapter brings you calmer mornings, bold wins you're genuinely proud of, people who match your energy, and plenty of reasons to look around and think, \"Yeah, I'm glad I kept going.\"",
+          "EMOTIONAL DAMAGE CONTROL STARTS NOW",
+          "Okay, that's enough sincerity for one day—I have a reputation to protect, and you're making it dangerously difficult.",
+          "Go eat too much cake, enjoy being the main character for the next twenty-four hours, and celebrate properly. Just remember that tomorrow morning, all birthday privileges expire and we go right back to regularly scheduled teasing. Happy Birthday once again!"
+        ];
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(11.5);
+        doc.setTextColor(39, 39, 42);
+
+        for (const para of paragraphs) {
+          const isHeading = para === para.toUpperCase() && para.length < 60;
+          doc.setFont("helvetica", isHeading ? "bold" : "normal");
+          doc.setFontSize(isHeading ? 10.5 : 11.5);
+
+          const lines = doc.splitTextToSize(para, maxWidth);
+          for (const line of lines) {
+            if (y > pageHeight - 60) {
               doc.addPage();
-              cursorY = marginTop;
+              y = 60;
             }
-            doc.text(line, marginX + indent, cursorY);
-            cursorY += lineHeight;
-          });
+            doc.text(line, margin, y);
+            y += 17;
+          }
+          y += 10;
+        }
 
-          cursorY += 3.8;
-        });
-
-        doc.save("Happy_Birthday_Recipient.pdf");
+        doc.save("Official-Birthday-Letter-v2026.pdf");
       });
     })();
   </script>
